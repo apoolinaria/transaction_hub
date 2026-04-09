@@ -10,6 +10,10 @@ module TransactionHub
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
+    # Using Good Job for background job processing because its used our postgres database for job storage
+    # and doesn't require additional infrastructure like Redis but still gives us the ability to enqueue jobs and
+    # track their progress with UI. 
+    config.active_job.queue_adapter = :good_job
 
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
