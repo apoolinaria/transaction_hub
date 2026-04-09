@@ -1,0 +1,36 @@
+# Ignore bundler config.
+/.bundle
+
+# Ignore all environment files except templates.
+/.env*
+!/.env*.erb
+
+# Ignore application configuration
+/config/master.key
+/config/credentials/*.key
+
+# Ignore default pids folder.
+/tmp/pids
+
+# Ignore runtime artifacts.
+/tmp/cache
+/tmp/sockets
+
+# Ignore log files.
+/log/*.log
+
+# Ignore uploaded files in development.
+/storage/*
+!/storage/.keep
+
+# Ignore compiled assets.
+/public/assets
+
+# macOS artifacts.
+.DS_Store
+
+# Editor artifacts.
+*.swp
+*.swo
+.idea/
+.vscode/
