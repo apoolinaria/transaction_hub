@@ -1,0 +1,23 @@
+<turbo-frame id="transactions">
+  <% if transactions.empty? %>
+    <div class="empty-state">
+      <p>No transactions yet.</p>
+      <p>Run a sync to pull in your accounts and transactions.</p>
+    </div>
+  <% else %>
+    <table class="transactions-table">
+      <thead>
+        <tr>
+          <th><%= sort_header "Date", "date", sort %></th>
+          <th><%= sort_header "Description", "description", sort %></th>
+          <th class="col--amount"><%= sort_header "Amount", "amount", sort %></th>
+          <th>Account</th>
+          <th>Category</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= render partial: "transaction", collection: transactions, as: :transaction %>
+      </tbody>
+    </table>
+  <% end %>
+</turbo-frame>

@@ -1,10 +1,233 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+/* base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg:          #f5f6fa;
+  --color-surface:     #ffffff;
+  --color-border:      #e2e6ea;
+  --color-text:        #1a1d23;
+  --color-text-muted:  #6b7280;
+  --color-primary:     #2563eb;
+  --color-primary-dark:#1d4ed8;
+  --color-positive:    #16a34a;
+  --color-negative:    #dc2626;
+  --color-bank:        #dbeafe;
+  --color-bank-text:   #1e40af;
+  --color-cc:          #ede9fe;
+  --color-cc-text:     #6d28d9;
+  --radius:            6px;
+  --shadow:            0 1px 3px rgba(0,0,0,.08);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+/* nav */
+.nav {
+  background: #0f172a;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__brand {
+  font-weight: 700;
+  font-size: 15px;
+  color: #ffffff;
+  letter-spacing: -.2px;
+}
+
+.nav__link {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color .15s;
+}
+
+.nav__link:hover { color: #ffffff; }
+
+/* main */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* page header */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.page-header__title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.page-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.3px;
+}
+
+.transaction-count {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: background .15s;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn--primary:hover { background: var(--color-primary-dark); }
+
+/* flash */
+.flash {
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.flash--notice {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+/* table */
+.transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.transactions-table thead {
+  background: #f8fafc;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.transactions-table th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.transactions-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.transactions-table tbody tr:last-child td { border-bottom: none; }
+
+.transactions-table tbody tr:hover { background: #fafbfc; }
+
+/* sort links */
+.sort-link {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.sort-link:hover { color: var(--color-text); }
+.sort-link--active { color: var(--color-primary); }
+
+/* columns */
+.col--date   { color: var(--color-text-muted); white-space: nowrap; width: 120px; }
+.col--amount { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; width: 120px; }
+
+.amount--positive { color: var(--color-positive); }
+.amount--negative { color: var(--color-negative); }
+
+.col--description { max-width: 300px; }
+
+/* account */
+.account-name { display: block; font-weight: 500; }
+
+.source-badge {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.source-badge--bank        { background: var(--color-bank);  color: var(--color-bank-text); }
+.source-badge--credit_card { background: var(--color-cc);    color: var(--color-cc-text); }
+
+/* category */
+.category-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  background: #f1f5f9;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--color-text);
+}
+
+.uncategorized {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* empty state */
+.empty-state {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 64px 24px;
+  text-align: center;
+  color: var(--color-text-muted);
+  line-height: 2;
+}

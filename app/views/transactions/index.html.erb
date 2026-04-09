@@ -1,0 +1,19 @@
+<% content_for :title, "Transactions" %>
+
+<div class="page-header">
+  <div class="page-header__title">
+    <h1>Transactions</h1>
+    <span class="transaction-count"><%= pluralize(@transactions.count, "transaction") %></span>
+  </div>
+
+  <%= button_to "Sync now", trigger_sync_path, method: :post, class: "btn btn--primary",
+        data: { turbo_confirm: false } %>
+</div>
+
+<% if flash[:notice] %>
+  <div class="flash flash--notice"><%= flash[:notice] %></div>
+<% end %>
+
+<turbo-frame id="transactions">
+  <%= render "table", transactions: @transactions, sort: @sort %>
+</turbo-frame>

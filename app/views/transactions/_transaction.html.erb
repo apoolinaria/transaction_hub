@@ -1,0 +1,20 @@
+<tr>
+  <td class="col--date"><%= transaction.transacted_on.strftime("%b %-d, %Y") %></td>
+  <td class="col--description"><%= transaction.description.presence || "—" %></td>
+  <td class="col--amount <%= transaction.amount_in_cents >= 0 ? 'amount--positive' : 'amount--negative' %>">
+    <%= number_to_currency(transaction.amount_in_cents / 100.0) %>
+  </td>
+  <td class="col--account">
+    <span class="account-name"><%= transaction.account.name %></span>
+    <span class="source-badge source-badge--<%= transaction.account.source_type %>">
+      <%= transaction.account.source_type.humanize %>
+    </span>
+  </td>
+  <td class="col--category">
+    <% if transaction.category %>
+      <span class="category-tag"><%= transaction.category.name %></span>
+    <% else %>
+      <span class="uncategorized">Uncategorized</span>
+    <% end %>
+  </td>
+</tr>
