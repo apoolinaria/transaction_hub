@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_09_000006) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_09_000008) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -44,6 +44,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_09_000006) do
     t.index ["name"], name: "index_category_groups_on_name", unique: true
   end
 
+  create_table "duplicate_transactions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.integer "amount_cents", null: false
+    t.datetime "created_at", null: false
+    t.string "description"
+    t.bigint "existing_transaction_id", null: false
+    t.string "external_id", null: false
+    t.string "fingerprint", null: false
+    t.jsonb "raw_payload", default: {}, null: false
+    t.bigint "sync_run_id", null: false
+    t.date "transacted_on", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "external_id"], name: "index_duplicate_transactions_on_account_id_and_external_id"
+    t.index ["account_id"], name: "index_duplicate_transactions_on_account_id"
+    t.index ["existing_transaction_id"], name: "index_duplicate_transactions_on_existing_transaction_id"
+    t.index ["fingerprint"], name: "index_duplicate_transactions_on_fingerprint"
+    t.index ["sync_run_id"], name: "index_duplicate_transactions_on_sync_run_id"
+  end
+
   create_table "sync_runs", force: :cascade do |t|
     t.datetime "completed_at"
     t.datetime "created_at", null: false
@@ -69,14 +88,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_09_000006) do
     t.string "external_id", null: false
     t.string "fingerprint", null: false
     t.jsonb "raw_payload", default: {}, null: false
-    t.string "source_type", null: false
     t.date "transacted_on", null: false
     t.datetime "updated_at", null: false
+    t.index ["account_id", "external_id"], name: "index_transactions_on_account_id_and_external_id", unique: true
     t.index ["account_id"], name: "index_transactions_on_account_id"
     t.index ["amount_in_cents"], name: "index_transactions_on_amount_in_cents"
     t.index ["category_id"], name: "index_transactions_on_category_id"
     t.index ["fingerprint"], name: "index_transactions_on_fingerprint"
-    t.index ["source_type", "external_id"], name: "index_transactions_on_source_type_and_external_id", unique: true
     t.index ["transacted_on"], name: "index_transactions_on_transacted_on"
   end
 
@@ -90,6 +108,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_09_000006) do
 
   add_foreign_key "accounts", "users"
   add_foreign_key "categories", "category_groups"
+  add_foreign_key "duplicate_transactions", "accounts"
+  add_foreign_key "duplicate_transactions", "sync_runs"
+  add_foreign_key "duplicate_transactions", "transactions", column: "existing_transaction_id"
   add_foreign_key "transactions", "accounts"
   add_foreign_key "transactions", "categories"
 end
