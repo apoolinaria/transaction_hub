@@ -1,4 +1,1 @@
-sync_all_accounts:
-  class: SyncJob
-  cron: "*/30 * * * *"
-  description: "Sync all bank accounts and credit cards"
+# Good Job cron schedule is configured in config/application.rb via config.good_job.cron.
